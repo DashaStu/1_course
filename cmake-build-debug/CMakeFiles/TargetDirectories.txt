@@ -1,0 +1,3 @@
+C:/Users/Дарья/CLionProjects/1_course/cmake-build-debug/CMakeFiles/1_course.dir
+C:/Users/Дарья/CLionProjects/1_course/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Дарья/CLionProjects/1_course/cmake-build-debug/CMakeFiles/rebuild_cache.dir

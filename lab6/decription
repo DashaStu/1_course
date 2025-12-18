@@ -1,0 +1,8 @@
+sudo apt update
+sudo apt install gdb
+gdb ./linux.out
+run
+Лизунов Егор
+print answer
+//Вывелось $1 = 0x7fffffffde00 "answer{3460549249}"
+Можно дальше чисто потыкать остальные команды, но по факту нужен только answer
