@@ -1,57 +1,48 @@
 #include <stdio.h>
-#include <ctype.h>
-#include <stdlib.h>
 #include <string.h>
 
-int main() {
-    FILE *file = fopen("input.txt", "r");
-    if (!file) {
-        perror("Ошибка открытия файла");
-        return 1;
-    }
+#define MAX_DIGITS 17
 
-    char line[1024];
-    int line_num = 1;
+int main(void) {
+    char s[256];
 
-    while (fgets(line, sizeof(line), file)) {
-        int count = 0;
-        int i = 0;
-        int len = strlen(line);
+    while (scanf("%255s", s) == 1 && strcmp(s, "0") != 0 && strcmp(s, "-0") != 0) {
 
-        while (i < len - 1) {
-            // Пропускаем нецифры
-            while (i < len && !isdigit((unsigned char)line[i])) i++;
-            if (i >= len - 1) break;
+        int len = strlen(s);
+        int start = 0;
+        int sign = 1;
 
-            // Проверяем: слева нецифра ИЛИ начало строки
-            int left_ok = (i == 0 || !isalnum((unsigned char)line[i-1]));
-
-            // Собираем цифры
-            unsigned long num = 0;
-            int start = i;
-            while (i < len && isdigit((unsigned char)line[i])) {
-                int digit = line[i] - '0';
-                if (num <= (65535UL - digit) / 10) {
-                    num = num * 10 + digit;
-                } else {
-                    num = 65536;  // Маркер переполнения
-                    break;
-                }
-                i++;
-            }
-
-            // Проверяем: справа нецифра ИЛИ конец строки
-            int right_ok = (i == len || !isalnum((unsigned char)line[i]));
-
-            // Считаем только если число положительное, в диапазоне И изолировано
-            if (left_ok && right_ok && num > 0 && num <= 65535UL && i > start) {
-                count++;
-            }
+        if (s[0] == '-') {
+            sign = -1;
+            start = 1;
+            len--;
         }
 
-        printf("In stroka %d: %d positive numbers\n", line_num++, count);
-    }
+        if (len > MAX_DIGITS) {
+            printf("result: too big\n");
+            continue;
+        }
 
-    fclose(file);
+
+        char out[256];
+        int out_len = 0;
+        // идём справа налево по цифрам
+        for (int i = (int)strlen(s) - 1, pos = 0; i >= start; --i, ++pos) {
+            if (pos % 2 == 1) {
+                out[out_len++] = s[i];
+            }
+        }
+        if (out_len == 0) {
+            printf("result: 0\n");
+            continue;
+        }
+
+        printf("result: ");
+        if (sign < 0) putchar('-');
+        for (int i = out_len - 1; i >= 0; --i) {
+            putchar(out[i]);
+        }
+        putchar('\n');
+    }
     return 0;
 }
